@@ -32,6 +32,7 @@ export default component$(() => {
         <script
           dangerouslySetInnerHTML={`window._iub = window._iub || [];
 window._iub.csConfiguration = window._iub.csConfiguration || {};
+window._iub.csConfiguration.floatingPreferencesButtonDisplay = 'bottom-left';
 window._iub.csConfiguration.callback = {
   onPreferenceChange: function () {
     var map = document.querySelector('iframe[data-iubenda-google-map]');

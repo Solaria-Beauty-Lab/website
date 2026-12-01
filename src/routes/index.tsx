@@ -1,11 +1,11 @@
 import { component$ } from "@builder.io/qwik";
+import { AdventCalendarSpotlight } from "~/components/advent-calendar-spotlight";
 import { Faq } from "~/components/faq";
 import { GoogleReviews } from "~/components/google-reviews";
 import { SectionHeading } from "~/components/section-heading";
 import { StructuredData } from "~/components/structured-data";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
-import { BlackFridayPopup } from "~/components/black-friday-popup";
 import { serviceCatalog as services } from "~/content/services";
 import { createSeo } from "~/lib/seo";
 import { optimizedImage } from "~/lib/images";
@@ -34,7 +34,6 @@ const homeFaq = [
 
 export default component$(() => (
   <>
-    <BlackFridayPopup />
     <section class="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_88%_26%,rgba(222,187,125,.34),transparent_31%),radial-gradient(ellipse_at_76%_84%,rgba(201,151,83,.14),transparent_28%),linear-gradient(108deg,#fffdf8_0%,#fffaf0_45%,#f5e6cb_74%,#e8c98e_100%)] pb-16 pt-10 md:pb-24 md:pt-16">
       <div
         aria-hidden="true"
@@ -167,6 +166,8 @@ export default component$(() => (
         </p>
       </div>
     </section>
+
+    <AdventCalendarSpotlight />
 
     <section class="relative overflow-hidden bg-[#e7d4b9] py-20 text-ink md:py-28">
       <div class="pointer-events-none absolute inset-x-0 top-14 select-none overflow-hidden text-center font-display text-[20vw] leading-none text-[#896b4f]/15">

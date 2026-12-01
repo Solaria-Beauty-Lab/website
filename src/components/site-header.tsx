@@ -1,5 +1,7 @@
 import { component$ } from "@builder.io/qwik";
+import { GiftIcon } from "~/components/gift-icon";
 import { Button } from "~/components/ui/button";
+import { pages } from "~/lib/pages";
 import { mainNavigation } from "~/lib/site";
 
 export const SiteHeader = component$(() => (
@@ -31,8 +33,9 @@ export const SiteHeader = component$(() => (
           <a
             key={item.href}
             href={item.href}
-            class="rounded-full px-2.5 py-2 text-sm font-semibold text-ink-soft transition-colors hover:bg-cream-100 hover:text-bronze-900"
+            class={`inline-flex items-center gap-1 rounded-full px-2.5 py-2 text-sm font-semibold transition-colors hover:bg-cream-100 ${item.href === pages.promotions.path ? "text-christmas-red hover:text-christmas-red" : "text-ink-soft hover:text-bronze-900"}`}
           >
+            {item.href === pages.promotions.path && <GiftIcon />}
             {item.label}
           </a>
         ))}
@@ -58,8 +61,9 @@ export const SiteHeader = component$(() => (
             <a
               key={item.href}
               href={item.href}
-              class="rounded-2xl px-4 py-3 font-semibold hover:bg-cream-100"
+              class={`flex items-center gap-2 rounded-2xl px-4 py-3 font-semibold hover:bg-cream-100 ${item.href === pages.promotions.path ? "text-christmas-red" : ""}`}
             >
+              {item.href === pages.promotions.path && <GiftIcon />}
               {item.label}
             </a>
           ))}

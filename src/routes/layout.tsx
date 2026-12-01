@@ -1,4 +1,5 @@
 import { component$, Slot } from "@builder.io/qwik";
+import { ChristmasExperience } from "~/components/christmas-experience";
 import { SiteFooter } from "~/components/site-footer";
 import { SiteHeader } from "~/components/site-header";
 
@@ -11,6 +12,7 @@ export default component$(() => (
       Vai al contenuto
     </a>
     <SiteHeader />
+    <ChristmasExperience />
     <main id="contenuto">
       <Slot />
     </main>

@@ -1,7 +1,9 @@
 import { component$ } from "@builder.io/qwik";
 import { ContactIcon } from "~/components/contact-icon";
+import { GiftIcon } from "~/components/gift-icon";
 import { Button } from "~/components/ui/button";
 import { iubenda } from "~/lib/iubenda";
+import { pages } from "~/lib/pages";
 import { mainNavigation, siteConfig, whatsappUrl } from "~/lib/site";
 
 export const SiteFooter = component$(() => (
@@ -32,8 +34,9 @@ export const SiteFooter = component$(() => (
             <a
               key={item.href}
               href={item.href}
-              class="w-fit py-0.5 text-cream-200/80 hover:text-gold-300"
+              class={`inline-flex w-fit items-center gap-1.5 py-0.5 hover:text-gold-300 ${item.href === pages.promotions.path ? "text-christmas-red-light" : "text-cream-200/80"}`}
             >
+              {item.href === pages.promotions.path && <GiftIcon />}
               {item.label}
             </a>
           ))}
