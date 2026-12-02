@@ -3,6 +3,36 @@ import { siteConfig } from "~/lib/site";
 import ImgAdventCalendarPreview from "~/media/images/advent-calendar-preview.webp?jsx";
 
 const welcomeStorageKey = "solaria-advent-welcome-2026";
+const ribbonCopies = [0, 1];
+const ribbonItems = [0, 1, 2];
+
+const CandyCane = component$(() => (
+  <svg
+    aria-hidden="true"
+    class="christmas-candy-cane"
+    viewBox="0 0 28 32"
+    fill="none"
+  >
+    <path
+      d="M8 28V10a7 7 0 0 1 14 0v3"
+      stroke="currentColor"
+      stroke-width="9"
+      stroke-linecap="round"
+    />
+    <path
+      d="M8 28V10a7 7 0 0 1 14 0v3"
+      stroke="#fffaf0"
+      stroke-width="7"
+      stroke-linecap="round"
+    />
+    <path
+      d="M8 28V10a7 7 0 0 1 14 0v3"
+      stroke="#ab2130"
+      stroke-width="7"
+      stroke-dasharray="5 7"
+    />
+  </svg>
+));
 
 export const ChristmasExperience = component$(() => {
   const dialog = useSignal<HTMLDialogElement>();
@@ -23,12 +53,23 @@ export const ChristmasExperience = component$(() => {
 
   return (
     <>
-      <div class="christmas-ribbon" aria-hidden="true">
-        <span>✦</span>
-        <span>✧</span>
-        <span>✦</span>
-        <span>✧</span>
-        <span>✦</span>
+      <div
+        class="christmas-ribbon"
+        role="img"
+        aria-label="Buon Natale da Solaria Beauty Lab"
+      >
+        <div class="christmas-ribbon-track" aria-hidden="true">
+          {ribbonCopies.map((copy) => (
+            <div class="christmas-ribbon-group" key={copy}>
+              {ribbonItems.map((item) => (
+                <span class="christmas-ribbon-item" key={item}>
+                  <CandyCane />
+                  <span>Buon Natale</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
       <dialog
         ref={dialog}

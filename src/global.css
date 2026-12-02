@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Great Vibes";
+  src: url("/fonts/great-vibes-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 @theme {
   --color-ink: #1a1714;
   --color-ink-soft: #39312b;
@@ -201,18 +209,67 @@ iframe[data-iubenda-google-map][src^="https://www.google.com/maps"]
 
 .christmas-ribbon {
   display: flex;
+  height: 44px;
   align-items: center;
-  justify-content: space-evenly;
-  height: 12px;
   overflow: hidden;
-  color: var(--color-gold-400);
-  background: var(--color-christmas-red);
-  font-size: 13px;
-  line-height: 1;
+  border-block: 1px solid var(--color-gold-400);
+  color: var(--color-gold-300);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-christmas-red), var(--color-ink) 25%),
+    var(--color-christmas-red),
+    color-mix(in srgb, var(--color-christmas-red), var(--color-ink) 25%)
+  );
 }
 
-.christmas-ribbon span:nth-child(even) {
-  color: var(--color-cream-100);
+.christmas-ribbon-track,
+.christmas-ribbon-group,
+.christmas-ribbon-item {
+  display: flex;
+  align-items: center;
+}
+
+.christmas-ribbon-track {
+  width: max-content;
+  animation: christmas-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.christmas-ribbon-group {
+  flex: none;
+}
+
+.christmas-ribbon-item {
+  flex: none;
+  min-width: max(280px, 50vw);
+  justify-content: center;
+  gap: 0.75rem;
+  padding-inline: 1.5rem;
+  font-family: "Great Vibes", var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1.1;
+  word-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.christmas-candy-cane {
+  width: 21px;
+  height: 25px;
+  flex: none;
+  color: var(--color-gold-400);
+  transform: rotate(-12deg);
+}
+
+@keyframes christmas-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 480px) {
+  .christmas-ribbon {
+    height: 40px;
+  }
 }
 
 .advent-spotlight-festive {
@@ -507,6 +564,9 @@ iframe[data-iubenda-google-map][src^="https://www.google.com/maps"]
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .christmas-ribbon-track {
+    animation: none;
+  }
   .christmas-snow {
     display: none;
   }
