@@ -1,5 +1,4 @@
 import { component$ } from "@builder.io/qwik";
-import { AdventCalendarSpotlight } from "~/components/advent-calendar-spotlight";
 import { Faq } from "~/components/faq";
 import { GoogleReviews } from "~/components/google-reviews";
 import { SectionHeading } from "~/components/section-heading";
@@ -166,8 +165,6 @@ export default component$(() => (
         </p>
       </div>
     </section>
-
-    <AdventCalendarSpotlight />
 
     <section class="relative overflow-hidden bg-[#e7d4b9] py-20 text-ink md:py-28">
       <div class="pointer-events-none absolute inset-x-0 top-14 select-none overflow-hidden text-center font-display text-[20vw] leading-none text-[#896b4f]/15">
