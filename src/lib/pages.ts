@@ -60,7 +60,7 @@ export const pages = {
     image: serviceImages.advanced,
     title: "Estetica avanzata a Guidonia | Solaria Beauty Lab",
     description:
-      "Laminazione ciglia e sopracciglia classica o coreana e scultura con colore a Villanova di Guidonia. Consulta il listino Solaria Lashes.",
+      "Radiofrequenza viso, tecnologie corpo e Solaria Lashes a Villanova di Guidonia. Scopri trattamenti e prezzi.",
   },
   waxing: {
     label: "Ceretta",

@@ -44,10 +44,10 @@ export const serviceCatalog = [
     title: "Estetica avanzata",
     href: "/estetica-avanzata/",
     homeDescription:
-      "Solaria Lashes: laminazione classica e coreana per ciglia e sopracciglia, scultura e colore.",
-    listingSubtitle: "Definizione, armonia e intensità",
+      "Tecnologie per viso e corpo e Solaria Lashes per ciglia e sopracciglia.",
+    listingSubtitle: "Viso, corpo e cura dello sguardo",
     listingDescription:
-      "Solaria Lashes: laminazione classica e coreana per ciglia e sopracciglia, scultura e colore.",
+      "Tecnologie per viso e corpo e Solaria Lashes per ciglia e sopracciglia.",
     homeImage: "service-lashes-spa",
     listingImage: serviceImages.advanced.path,
     accent: "Beauty",

@@ -306,7 +306,38 @@ export const faceGroups: TreatmentGroup[] = [
   },
 ];
 
+const selectTreatments = (items: PriceItem[], names: string[]): PriceItem[] =>
+  names.map((name) => {
+    const item = items.find((treatment) => treatment.name === name);
+    if (!item) throw new Error(`Trattamento non presente nel listino: ${name}`);
+    return item;
+  });
+
 export const advancedGroups: TreatmentGroup[] = [
+  {
+    title: "Estetica avanzata viso",
+    description: "Tecnologie dedicate alla cura del viso.",
+    items: selectTreatments(
+      faceGroups.flatMap((group) => group.items),
+      ["Solaria Lift Pro"],
+    ),
+  },
+  {
+    title: "Estetica avanzata corpo",
+    description: "Pressoterapia, radiofrequenza, V-Shape e lipolaser.",
+    items: selectTreatments(
+      bodyPrograms.flatMap((program) => program.items),
+      [
+        "Pressoterapia avanzata",
+        "Detox Slim Plus",
+        "Body Sculpt",
+        "Body Shape",
+        "Slim Pro RF",
+        "Slim Shape",
+        "Slim Lipo",
+      ],
+    ),
+  },
   {
     title: "Solaria Lashes",
     description: "Definizione, armonia e intensità.",

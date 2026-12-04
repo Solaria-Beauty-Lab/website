@@ -68,6 +68,16 @@ export default component$(() => (
         </div>
       </div>
       <TreatmentList groups={faceGroups} tone="gold" />
+      <p class="mt-8 leading-7 text-ink-soft">
+        Scopri anche il{" "}
+        <a
+          class="font-semibold underline"
+          href="/trattamenti-corpo/#solaria-relax"
+        >
+          massaggio viso nella sezione Solaria Relax
+        </a>
+        .
+      </p>
     </section>
     <ServiceSchema
       name="Trattamenti viso"

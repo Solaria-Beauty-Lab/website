@@ -20,7 +20,7 @@ export default component$(() => (
     <PageHero
       eyebrow="Estetica avanzata"
       title="Dettagli che valorizzano il tuo modo di essere."
-      description="Solaria Lashes riunisce trattamenti dedicati a ciglia e sopracciglia per definire, armonizzare e intensificare lo sguardo."
+      description="Tecnologie e percorsi dedicati a viso e corpo, insieme ai trattamenti Solaria Lashes per ciglia e sopracciglia."
     />
     <section class="container-shell py-20 md:py-28">
       <div class="mb-10 grid overflow-hidden rounded-[2rem] border border-[#b97a53]/25 bg-gradient-to-br from-[#fff3ec] via-[#f2d6c6] to-[#bd7750] shadow-[var(--shadow-soft)] lg:grid-cols-[.9fr_1.1fr]">
@@ -58,6 +58,14 @@ export default component$(() => (
         </figure>
       </div>
       <TreatmentList groups={advancedGroups} />
+      <div class="mt-8 flex flex-wrap gap-4">
+        <Button href="/trattamenti-viso/" variant="secondary">
+          Scopri tutti i trattamenti viso
+        </Button>
+        <Button href="/trattamenti-corpo/" variant="secondary">
+          Scopri tutti i trattamenti corpo
+        </Button>
+      </div>
       <div class="mt-10 rounded-3xl border border-gold-400/25 bg-cream-100 p-7 md:flex md:items-center md:justify-between md:gap-8">
         <div>
           <h2 class="font-display text-3xl">Hai un'occasione speciale?</h2>
@@ -76,7 +84,7 @@ export default component$(() => (
     </section>
     <ServiceSchema
       name="Estetica avanzata"
-      description="Laminazione classica e coreana per ciglia e sopracciglia, con scultura e colore a Guidonia Montecelio."
+      description="Radiofrequenza viso, percorsi corpo e Solaria Lashes a Guidonia Montecelio."
       path="/estetica-avanzata/"
       offers={advancedGroups.flatMap((group) =>
         group.items.map((item) => ({ name: item.name, price: item.price })),
